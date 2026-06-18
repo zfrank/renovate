@@ -247,7 +247,7 @@ export async function getRawFile(
 ): Promise<string | null> {
   const escapedFileName = urlEscape(fileName);
   const repo = urlEscape(repoName) ?? config.repository;
-  const url = `projects/${repo}/repository/files/${escapedFileName}?ref=${branchOrTag ?? `HEAD`}`;
+  const url = `projects/${repo}/repository/files/${escapedFileName}?ref=${encodeURIComponent(branchOrTag) ?? `HEAD`}`;
   const res = await gitlabApi.getJsonUnchecked<{ content: string }>(url, {
     cacheProvider: memCacheProvider,
   });
